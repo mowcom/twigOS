@@ -1,0 +1,2095 @@
+/* ========================================
+   TwigOS v1.0 - Authentic Mac OS 9/Classic Styling
+   Pixelated Retro Aesthetic + Mobile Responsive
+   ======================================== */
+
+/* Import classic Mac system font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+/* ========================================
+   CSS CUSTOM PROPERTIES & VARIABLES
+   ======================================== */
+:root {
+    /* Classic Mac Colors */
+    --mac-gray: #C6C6C6;
+    --mac-dark-gray: #999999;
+    --mac-light-gray: #DDDDDD;
+    --mac-black: #000000;
+    --mac-white: #FFFFFF;
+    
+    /* Mobile-first responsive breakpoints */
+    --mobile-max: 768px;
+    --tablet-max: 1024px;
+    
+    /* Safe area support for mobile devices with notches */
+    --safe-area-inset-top: env(safe-area-inset-top);
+    --safe-area-inset-right: env(safe-area-inset-right);
+    --safe-area-inset-bottom: env(safe-area-inset-bottom);
+    --safe-area-inset-left: env(safe-area-inset-left);
+    
+    /* Dynamic font sizing for mobile */
+    --base-font-size: clamp(10px, 2.5vw, 12px);
+    --menu-font-size: clamp(11px, 2.8vw, 13px);
+    --title-font-size: clamp(12px, 3vw, 14px);
+    
+    /* Touch-friendly sizes */
+    --touch-target-min: 44px; /* Standard touch target */
+    --mobile-padding: 8px; /* Reasonable spacing */
+    --desktop-padding: 4px;
+}
+
+/* ========================================
+   GLOBAL RESET & BASE STYLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Authentic Mac OS 9 styling with mobile adaptations */
+body {
+    font-family: 'Monaco', 'Menlo', 'Inter', monospace;
+    font-size: var(--base-font-size);
+    background: var(--mac-gray);
+    overflow: hidden;
+    cursor: url('photos/mouse_cursor.png'), auto;
+    user-select: none;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    
+    /* Mobile viewport handling */
+    -webkit-text-size-adjust: 100%;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    
+    /* Handle safe areas on mobile devices */
+    padding-top: var(--safe-area-inset-top);
+    padding-right: var(--safe-area-inset-right);
+    padding-bottom: var(--safe-area-inset-bottom);
+    padding-left: var(--safe-area-inset-left);
+}
+
+/* ========================================
+   DESKTOP CONTAINER & WALLPAPER
+   ======================================== */
+.desktop {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: #C6C6C6;
+}
+
+/* ========================================
+   AUTHENTIC MAC OS 9 WALLPAPER
+   ======================================== */
+.wallpaper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    
+    /* Twig's artwork wallpaper */
+    background: url('photos/twigs_art/6BB94897-79BC-42EC-9CD0-D1DEDC1B4329.PNG') center/cover;
+    
+    /* Subtle overlay to maintain readability */
+    background-image: 
+        linear-gradient(rgba(198,198,198,0.2), rgba(198,198,198,0.2)),
+        url('photos/twigs_art/6BB94897-79BC-42EC-9CD0-D1DEDC1B4329.PNG');
+}
+
+/* Alternative: Classic Mac OS 9 "Platinum" theme */
+.wallpaper.platinum {
+    background: 
+        linear-gradient(90deg, #DDDDDD 0px, #DDDDDD 1px, #CCCCCC 1px, #CCCCCC 2px);
+    background-size: 2px 100%;
+}
+
+/* Alternative: Classic Mac OS 9 "Graphite" theme */
+.wallpaper.graphite {
+    background: 
+        linear-gradient(90deg, #999999 0px, #999999 1px, #888888 1px, #888888 2px);
+    background-size: 2px 100%;
+}
+
+/* ========================================
+   MENU BAR - Enhanced Authentic Mac OS 9 Style
+   ======================================== */
+.menu-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    
+    /* Enhanced Mac menu bar */
+    background: #DDDDDD;
+    border-bottom: 1px solid #999999;
+    
+    font-size: 12px;
+    font-weight: normal;
+    z-index: 2000;
+    
+    /* Enhanced Mac menu bar pattern */
+    background: repeating-linear-gradient(
+        90deg,
+        #DDDDDD 0px, #DDDDDD 1px,
+        #CCCCCC 1px, #CCCCCC 2px
+    );
+    
+    /* Subtle inner shadow for depth */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.menu-bar-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 4px;
+}
+
+/* Enhanced Apple menu styling */
+.menu-item {
+    padding: 2px 8px;
+    cursor: url('photos/mouse_cursor.png'), pointer;
+    color: #000000;
+    white-space: nowrap;
+    font-size: 12px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    position: relative;
+    
+    /* Subtle hover effect */
+    transition: all 0.1s ease;
+}
+
+.menu-item:hover {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+}
+
+.menu-item.active {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+}
+
+.menu-title {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 0 2px;
+}
+
+/* Enhanced menu bar right side */
+.menu-bar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-bar-clock {
+    padding: 2px 6px;
+    color: #000000;
+    font-size: 11px;
+    font-weight: normal;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid transparent;
+    border-radius: 1px;
+}
+
+/* Menu bar separators */
+.menu-separator-vertical {
+    width: 1px;
+    height: 14px;
+    background: #999999;
+    margin: 0 4px;
+}
+
+/* Enhanced dropdown positioning */
+.dropdown-menu {
+    position: absolute;
+    top: 20px; /* Below menu bar */
+    background: #DDDDDD;
+    border: 1px solid #000000;
+    border-radius: 0;
+    min-width: 160px;
+    
+    /* Enhanced Mac drop shadow */
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    
+    font-size: 12px;
+    padding: 2px 0;
+    z-index: 1500;
+    
+    /* Subtle inner shadow */
+    box-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dropdown-content {
+    /* Container for dropdown items */
+}
+
+.dropdown-menu .menu-option {
+    padding: 3px 12px;
+    cursor: url('photos/mouse_cursor.png'), pointer;
+    color: #000000;
+    white-space: nowrap;
+    
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    
+    /* Enhanced hover effect */
+    transition: all 0.1s ease;
+}
+
+.dropdown-menu .menu-option:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.dropdown-menu .menu-option:active {
+    background: #333333;
+}
+
+.dropdown-menu .menu-separator {
+    height: 1px;
+    background: #999999;
+    margin: 2px 8px;
+}
+
+/* Menu keyboard shortcuts */
+.menu-option .shortcut {
+    margin-left: auto;
+    color: #666666;
+    font-size: 10px;
+}
+
+.dropdown-menu .menu-option:hover .shortcut {
+    color: #CCCCCC;
+}
+
+/* ========================================
+   DESKTOP ICONS - Classic Mac Style
+   ======================================== */
+.desktop-icons {
+    position: absolute;
+    top: 30px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    pointer-events: none;
+    z-index: 10; /* Ensure icons are above wallpaper */
+}
+
+.desktop-icon {
+    position: absolute;
+    width: 72px;
+    height: 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: url('photos/mouse_cursor.png'), grab;
+    pointer-events: auto;
+    
+    /* Classic Mac icon styling */
+    border: 1px solid transparent;
+    padding: 4px;
+    
+    color: #000000;
+    text-align: center;
+    
+    transition: all 0.1s ease;
+}
+
+.desktop-icon:hover {
+    background: rgba(0, 0, 0, 0.1);
+    border: 1px solid #666666;
+}
+
+.desktop-icon:active {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.desktop-icon.selected {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid #000000;
+}
+
+.desktop-icon .icon-image {
+    font-size: 48px;
+    margin-bottom: 4px;
+    line-height: 1;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.desktop-icon .icon-image img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.desktop-icon .icon-label {
+    font-size: 11px;
+    text-align: center;
+    word-wrap: break-word;
+    max-width: 72px;
+    line-height: 1.2;
+    font-weight: normal;
+    
+    /* Classic Mac text styling */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1px 3px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 1px;
+}
+
+/* ========================================
+   WINDOWS CONTAINER
+   ======================================== */
+.windows-container {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ========================================
+   WINDOW STYLING - Authentic Mac OS 9
+   ======================================== */
+.window {
+    position: absolute;
+    min-width: 200px;
+    min-height: 150px;
+    pointer-events: auto;
+    
+    /* Authentic Mac OS 9 window */
+    background: #DDDDDD;
+    border: 1px solid #000000;
+    border-radius: 0;
+    
+    /* Authentic Mac drop shadow */
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    
+    overflow: hidden;
+    resize: both; /* Allow resizing */
+}
+
+/* Authentic Mac OS 9 title bar */
+.window-title-bar {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    background: #DDDDDD;
+    border-bottom: 1px solid #999999;
+    cursor: url('photos/mouse_cursor.png'), move;
+    font-size: 12px;
+    font-weight: bold;
+    position: relative;
+    
+    /* Classic Mac title bar pattern */
+    background: repeating-linear-gradient(
+        90deg,
+        #BBBBBB 0px, #BBBBBB 1px,
+        #CCCCCC 1px, #CCCCCC 2px,
+        #DDDDDD 2px, #DDDDDD 3px,
+        #CCCCCC 3px, #CCCCCC 4px
+    );
+}
+
+.window.active .window-title-bar {
+    /* Active window gets darker stripes */
+    background: repeating-linear-gradient(
+        90deg,
+        #999999 0px, #999999 1px,
+        #AAAAAA 1px, #AAAAAA 2px,
+        #BBBBBB 2px, #BBBBBB 3px,
+        #AAAAAA 3px, #AAAAAA 4px
+    );
+    color: #FFFFFF;
+}
+
+/* Window icon in title bar */
+.window-icon {
+    width: 16px;
+    height: 16px;
+    margin: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: #FFFFFF;
+    border: 1px solid #666666;
+    border-radius: 0;
+}
+
+.window-icon img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+/* Authentic Mac window controls - left aligned */
+.window-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 4px;
+    margin-right: 4px;
+}
+
+.window-control {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #666666;
+    cursor: url('photos/mouse_cursor.png'), pointer;
+    font-size: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EEEEEE;
+    border-radius: 0;
+    color: #000000;
+}
+
+.window-control:hover {
+    background: #DDDDDD;
+}
+
+.window-control.close-button {
+    background: #FF6666;
+    border-color: #CC0000;
+}
+
+.window-control.close-button:hover {
+    background: #FF4444;
+}
+
+.window-control.minimize-button {
+    background: #FFCC66;
+    border-color: #CC9900;
+}
+
+.window-control.minimize-button:hover {
+    background: #FFBB44;
+}
+
+.window-control.maximize-button {
+    background: #66CC66;
+    border-color: #009900;
+}
+
+.window-control.maximize-button:hover {
+    background: #44BB44;
+}
+
+/* Window title */
+.window-title {
+    flex: 1;
+    text-align: center;
+    padding: 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+/* Window content area */
+.window-content {
+    padding: 8px;
+    height: calc(100% - 21px);
+    overflow: auto;
+    background: #FFFFFF;
+    border-top: 1px solid #CCCCCC;
+    position: relative;
+}
+
+/* Resize handles */
+.window-resize-handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #DDDDDD;
+    border: 1px solid #999999;
+    cursor: se-resize;
+}
+
+.window-resize-handle.se {
+    bottom: 0;
+    right: 0;
+    cursor: se-resize;
+}
+
+.window-resize-handle.sw {
+    bottom: 0;
+    left: 0;
+    cursor: sw-resize;
+}
+
+.window-resize-handle.ne {
+    top: 0;
+    right: 0;
+    cursor: ne-resize;
+}
+
+.window-resize-handle.nw {
+    top: 0;
+    left: 0;
+    cursor: nw-resize;
+}
+
+/* Window focus indicator */
+.window:focus-within {
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.window.active {
+    z-index: 100;
+}
+
+.window:not(.active) {
+    z-index: 50;
+}
+
+/* ========================================
+   TASK DOCK - Classic Mac Style
+   ======================================== */
+.task-dock {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    background: rgba(221, 221, 221, 0.95);
+    border: 1px solid #999999;
+    border-radius: 0;
+    
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.task-dock .dock-item {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 0;
+    
+    transition: background-color 0.1s ease;
+}
+
+.task-dock .dock-item:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.task-dock .dock-item.active {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   MAC-STYLE BUTTONS AND CONTROLS
+   ======================================== */
+.mac-button {
+    padding: 4px 12px;
+    background: #DDDDDD;
+    border: 1px solid #999999;
+    border-radius: 0;
+    
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    
+    /* Classic Mac button styling */
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+    
+    transition: all 0.1s ease;
+}
+
+.mac-button:hover {
+    background: #EBEBEB;
+    border-color: #777777;
+}
+
+.mac-button:active {
+    background: #CCCCCC;
+    box-shadow: 
+        inset 0 1px 3px rgba(0, 0, 0, 0.2),
+        0 1px 1px rgba(0, 0, 0, 0.1);
+    transform: translateY(1px);
+}
+
+.mac-button.default {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+    font-weight: bold;
+}
+
+.mac-button.default:hover {
+    background: #333333;
+}
+
+/* ========================================
+   MAC-STYLE DIALOG BOXES
+   ======================================== */
+.dialog-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: #DDDDDD;
+    border: 1px solid #000000;
+    border-radius: 0;
+    
+    min-width: 300px;
+    max-width: 500px;
+    
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    
+    z-index: 3000;
+}
+
+.dialog-title-bar {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background: #000000;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 12px;
+    
+    border-bottom: 1px solid #999999;
+}
+
+.dialog-content {
+    padding: 16px;
+    text-align: center;
+}
+
+.dialog-message {
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* ========================================
+   MAC-STYLE SCROLL BARS
+   ======================================== */
+::-webkit-scrollbar {
+    width: 16px;
+    background: #DDDDDD;
+}
+
+::-webkit-scrollbar-track {
+    background: #DDDDDD;
+    border: 1px solid #999999;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #BBBBBB;
+    border: 1px solid #999999;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #AAAAAA;
+}
+
+::-webkit-scrollbar-corner {
+    background: #DDDDDD;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.hidden {
+    display: none !important;
+}
+
+.no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* ========================================
+   MINIMIZED WINDOW DOCK - Classic Mac OS 9 Style
+   ======================================== */
+.minimized-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: #DDDDDD;
+    border-top: 1px solid #999999;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 4px;
+    z-index: 1500;
+    
+    /* Classic Mac dock pattern */
+    background: repeating-linear-gradient(
+        90deg,
+        #DDDDDD 0px, #DDDDDD 1px,
+        #CCCCCC 1px, #CCCCCC 2px
+    );
+    
+    /* Subtle inner shadow */
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.minimized-window {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: #FFFFFF;
+    border: 1px solid #999999;
+    border-radius: 0;
+    cursor: url('photos/mouse_cursor.png'), pointer;
+    font-size: 11px;
+    min-width: 120px;
+    max-width: 200px;
+    
+    /* Subtle hover effect */
+    transition: all 0.1s ease;
+}
+
+.minimized-window:hover {
+    background: #EEEEEE;
+    border-color: #666666;
+}
+
+.minimized-window.active {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+}
+
+.minimized-window-icon {
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.minimized-window-icon img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.minimized-window-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+/* Hide dock when no minimized windows */
+.minimized-dock:empty {
+    display: none;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    body {
+        font-size: 11px;
+    }
+    
+    .menu-bar {
+        height: 18px;
+        font-size: 11px;
+    }
+    
+    .desktop-icon {
+        width: 64px;
+        height: 80px;
+    }
+    
+    .desktop-icon .icon-image {
+        font-size: 40px;
+    }
+    
+    .desktop-icon .icon-label {
+        font-size: 10px;
+    }
+    
+    .dropdown-menu {
+        min-width: 140px;
+        font-size: 11px;
+    }
+    
+    .window {
+        min-width: 180px;
+        min-height: 120px;
+    }
+    
+    .window-title-bar {
+        height: 18px;
+        font-size: 11px;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+    .menu-bar,
+    .dropdown-menus,
+    .task-dock,
+    .desktop-icons {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+    
+    .wallpaper {
+        display: none !important;
+    }
+}
+
+/* ========================================
+   ANIMATIONS - Subtle Design Enhancements
+   ======================================== */
+
+/* Window opening animation */
+@keyframes windowOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.window.opening {
+    animation: windowOpen 0.3s ease-out;
+}
+
+/* Window focus animation */
+@keyframes windowFocus {
+    0% {
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    50% {
+        box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    }
+    100% {
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    }
+}
+
+.window.focusing {
+    animation: windowFocus 0.2s ease-in-out;
+}
+
+/* Menu item hover animation */
+@keyframes menuHover {
+    from {
+        background: transparent;
+        color: #000000;
+    }
+    to {
+        background: #000000;
+        color: #FFFFFF;
+    }
+}
+
+.menu-item:hover {
+    animation: menuHover 0.1s ease-out forwards;
+}
+
+/* Desktop icon click animation */
+@keyframes iconClick {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.desktop-icon.clicking {
+    animation: iconClick 0.15s ease-in-out;
+}
+
+/* Desktop icon dragging state - visual feedback during drag */
+.desktop-icon.dragging {
+    opacity: 0.8;
+    transform: scale(1.05);
+    z-index: 1000;
+    transition: none; /* Disable transitions during drag for better performance */
+    cursor: grabbing;
+}
+
+
+/* Minimized window animation */
+@keyframes minimizeWindow {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+.window.minimizing {
+    animation: minimizeWindow 0.2s ease-in;
+}
+
+/* Minimized dock item appear animation */
+@keyframes dockItemAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.minimized-window.appearing {
+    animation: dockItemAppear 0.3s ease-out;
+}
+
+/* Window control button hover animation */
+@keyframes controlHover {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+
+.window-control:hover {
+    animation: controlHover 0.1s ease-out forwards;
+}
+
+/* Menu dropdown animation */
+@keyframes dropdownOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-menu.opening {
+    animation: dropdownOpen 0.15s ease-out;
+}
+
+/* System notification animation */
+@keyframes notificationSlide {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.system-notification {
+    animation: notificationSlide 0.3s ease-out;
+}
+
+/* Resize handle hover animation */
+@keyframes resizeHover {
+    from {
+        background: #DDDDDD;
+    }
+    to {
+        background: #CCCCCC;
+    }
+}
+
+.window-resize-handle:hover {
+    animation: resizeHover 0.1s ease-out forwards;
+}
+
+/* Smooth transitions for all interactive elements */
+.window,
+.menu-item,
+.desktop-icon,
+.window-control,
+.minimized-window,
+.dropdown-menu,
+.window-resize-handle {
+    transition: all 0.1s ease;
+}
+
+/* Enhanced focus states */
+.window:focus-within {
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Menu bar subtle animation */
+@keyframes menuBarGlow {
+    0% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    100% {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+}
+
+.menu-bar:hover {
+    animation: menuBarGlow 2s ease-in-out infinite;
+}
+
+/* ========================================
+   AUTHENTIC EMULATOR FEATURES
+   ======================================== */
+
+/* Startup Screen */
+.startup-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    font-family: 'Monaco', 'Menlo', monospace;
+    color: #FFFFFF;
+}
+
+.startup-logo {
+    margin-bottom: 20px;
+    animation: startupPulse 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.startup-text {
+    font-size: 14px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.startup-progress {
+    width: 300px;
+    height: 4px;
+    background: #333333;
+    border: 1px solid #666666;
+    margin-top: 20px;
+}
+
+.startup-progress-bar {
+    height: 100%;
+    background: #FFFFFF;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+@keyframes startupPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* System Cursor */
+body {
+    cursor: default;
+}
+
+.window {
+    cursor: default;
+}
+
+.window-title-bar {
+    cursor: move;
+}
+
+.window-control {
+    cursor: pointer;
+}
+
+.window-resize-handle {
+    cursor: se-resize;
+}
+
+.window-resize-handle.sw {
+    cursor: sw-resize;
+}
+
+.window-resize-handle.ne {
+    cursor: ne-resize;
+}
+
+.window-resize-handle.nw {
+    cursor: nw-resize;
+}
+
+.desktop-icon {
+    cursor: pointer;
+}
+
+.menu-item {
+    cursor: pointer;
+}
+
+.minimized-window {
+    cursor: pointer;
+}
+
+/* Authentic Mac OS 9 Scrollbars */
+.window-content::-webkit-scrollbar {
+    width: 16px;
+}
+
+.window-content::-webkit-scrollbar-track {
+    background: #DDDDDD;
+    border: 1px solid #999999;
+}
+
+.window-content::-webkit-scrollbar-thumb {
+    background: #BBBBBB;
+    border: 1px solid #666666;
+    border-radius: 0;
+}
+
+.window-content::-webkit-scrollbar-thumb:hover {
+    background: #AAAAAA;
+}
+
+/* Authentic Selection Highlighting */
+.window-content *::selection {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.window-content *::-moz-selection {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+/* Authentic Text Input Styling */
+input, textarea {
+    background: #FFFFFF;
+    border: 1px solid #999999;
+    border-radius: 0;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 12px;
+    padding: 2px 4px;
+}
+
+input:focus, textarea:focus {
+    outline: 1px solid #000000;
+    border-color: #000000;
+}
+
+/* Authentic Button Styling */
+button {
+    background: #DDDDDD;
+    border: 1px solid #999999;
+    border-radius: 0;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 12px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #CCCCCC;
+}
+
+button:active {
+    background: #BBBBBB;
+    border-color: #666666;
+}
+
+/* Authentic Checkbox Styling */
+input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #999999;
+    border-radius: 0;
+    background: #FFFFFF;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    background: #000000;
+    border-color: #000000;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓';
+    color: #FFFFFF;
+    font-size: 8px;
+    position: absolute;
+    top: 1px;
+    left: 2px;
+}
+
+/* Authentic Radio Button Styling */
+input[type="radio"] {
+    width: 12px;
+    height: 12px;
+    border: 1px solid #999999;
+    border-radius: 50%;
+    background: #FFFFFF;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+input[type="radio"]:checked {
+    background: #000000;
+    border-color: #000000;
+}
+
+/* Authentic List Styling */
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    padding: 2px 4px;
+    font-size: 12px;
+}
+
+li:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+/* Authentic Table Styling */
+table {
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th, td {
+    border: 1px solid #999999;
+    padding: 4px 8px;
+    text-align: left;
+}
+
+th {
+    background: #DDDDDD;
+    font-weight: bold;
+}
+
+/* Authentic Dialog Styling */
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog-box {
+    background: #DDDDDD;
+    border: 1px solid #000000;
+    border-radius: 0;
+    min-width: 300px;
+    max-width: 500px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.dialog-title-bar {
+    height: 20px;
+    background: #DDDDDD;
+    border-bottom: 1px solid #999999;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dialog-content {
+    padding: 16px;
+    background: #FFFFFF;
+    font-size: 12px;
+}
+
+.dialog-buttons {
+    padding: 8px 16px;
+    background: #DDDDDD;
+    border-top: 1px solid #999999;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Authentic Tooltip */
+.tooltip {
+    position: absolute;
+    background: #000000;
+    color: #FFFFFF;
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 0;
+    z-index: 3000;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* Authentic Context Menu */
+.context-menu {
+    position: absolute;
+    background: #DDDDDD;
+    border: 1px solid #000000;
+    border-radius: 0;
+    min-width: 120px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    z-index: 1500;
+    font-size: 12px;
+}
+
+.context-menu-item {
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.context-menu-item:hover {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+.context-menu-separator {
+    height: 1px;
+    background: #999999;
+    margin: 2px 0;
+}
+
+/* Authentic Status Bar */
+.status-bar {
+    height: 16px;
+    background: #DDDDDD;
+    border-top: 1px solid #999999;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    font-size: 11px;
+    color: #666666;
+}
+
+/* Authentic Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    background: #DDDDDD;
+    border: 1px solid #999999;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #000000;
+    transition: width 0.3s ease;
+}
+
+/* Authentic Loading Spinner */
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #DDDDDD;
+    border-top: 2px solid #000000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   PUPPY LOVE APP ANIMATIONS
+   ======================================== */
+
+/* Heart beat animation for match screen */
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Floating hearts animation */
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) rotate(360deg);
+    }
+}
+
+/* Puppy Love button hover effects */
+.puppy-love-button {
+    transition: all 0.2s ease;
+}
+
+.puppy-love-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+}
+
+/* Chat message animations */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Profile card hover effect */
+.profile-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Terminal zoomies animation */
+@keyframes zoomiesShake {
+    0% { transform: translateX(0) translateY(0) rotate(0deg); }
+    10% { transform: translateX(-5px) translateY(-2px) rotate(-1deg); }
+    20% { transform: translateX(5px) translateY(2px) rotate(1deg); }
+    30% { transform: translateX(-3px) translateY(-1px) rotate(-0.5deg); }
+    40% { transform: translateX(3px) translateY(1px) rotate(0.5deg); }
+    50% { transform: translateX(-2px) translateY(-3px) rotate(-1deg); }
+    60% { transform: translateX(2px) translateY(3px) rotate(1deg); }
+    70% { transform: translateX(-1px) translateY(-1px) rotate(-0.5deg); }
+    80% { transform: translateX(1px) translateY(1px) rotate(0.5deg); }
+    90% { transform: translateX(-1px) translateY(-2px) rotate(-0.2deg); }
+    100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+
+/* ========================================
+   SNAKE GAME ARCADE ANIMATIONS
+   ======================================== */
+
+/* Arcade glow border animation */
+@keyframes arcadeGlow {
+    0% {
+        background-position: 0% 50%;
+        filter: hue-rotate(0deg) brightness(1);
+    }
+    25% {
+        background-position: 100% 50%;
+        filter: hue-rotate(90deg) brightness(1.2);
+    }
+    50% {
+        background-position: 100% 100%;
+        filter: hue-rotate(180deg) brightness(1);
+    }
+    75% {
+        background-position: 0% 100%;
+        filter: hue-rotate(270deg) brightness(1.2);
+    }
+    100% {
+        background-position: 0% 50%;
+        filter: hue-rotate(360deg) brightness(1);
+    }
+}
+
+/* Starfield twinkling animation */
+@keyframes twinkle {
+    0% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+}
+
+/* Cosmic text glow effect */
+@keyframes textGlow {
+    0% {
+        text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+    }
+    50% {
+        text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 30px #ff0080;
+    }
+    100% {
+        text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+    }
+}
+
+/* ========================================
+   MOBILE-FIRST RESPONSIVE DESIGN
+   ======================================== */
+
+/* Mobile devices (portrait phones, less than 768px) */
+@media screen and (max-width: 767px) {
+    
+    /* Mobile body adjustments */
+    body {
+        font-size: 14px;
+        cursor: default; /* Remove custom cursor on mobile */
+        overflow-x: hidden;
+        overflow-y: auto; /* Allow vertical scrolling on mobile */
+    }
+    
+    /* Desktop container - mobile full screen */
+    .desktop {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh; /* Dynamic viewport height for mobile */
+        position: relative;
+    }
+    
+    /* Mobile Menu Bar - Authentic Mac Style */
+    .menu-bar {
+        height: 32px; /* Classic Mac menu bar height */
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: normal;
+        /* Always visible on mobile for easy access */
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2000;
+        
+        /* Classic Mac menu bar styling */
+        background: #DDDDDD;
+        border-bottom: 1px solid #999999;
+        font-family: 'Monaco', 'Menlo', monospace;
+        
+        /* Safe area support */
+        padding-top: var(--safe-area-inset-top);
+    }
+    
+    .menu-bar.mobile-hidden {
+        transform: translateY(-100%);
+    }
+    
+    .menu-bar-content {
+        padding: 0;
+        justify-content: space-between;
+        align-items: center;
+        height: 32px;
+    }
+    
+    .menu-item {
+        padding: 4px 8px;
+        min-height: 24px;
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        font-weight: normal;
+        color: #000000;
+        font-family: 'Monaco', 'Menlo', monospace;
+    }
+    
+    .menu-item:active {
+        background: #0066CC;
+        color: #FFFFFF;
+    }
+    
+    /* Mobile Desktop Icons - Clean Mac Style */
+    .desktop-icons {
+        padding: 8px;
+        padding-top: calc(32px + 8px); /* Account for fixed menu bar (32px) */
+        top: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 12px;
+        height: 100vh;
+        height: 100dvh; /* Dynamic viewport height */
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #C6C6C6; /* Classic Mac desktop gray */
+    }
+    
+    .desktop-icon {
+        width: 90px;
+        height: 90px;
+        padding: 8px;
+        margin: 0;
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        
+        /* Clean Mac styling */
+        background: transparent;
+        border: none;
+        
+        /* Touch-friendly sizing */
+        min-height: 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        
+        /* Smooth transitions */
+        transition: all 0.1s ease;
+        cursor: pointer;
+        
+        /* Prevent text selection */
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    
+    .desktop-icon:active {
+        transform: scale(0.9);
+    }
+    
+    .desktop-icon .icon-image {
+        font-size: 32px;
+        margin-bottom: 4px;
+        line-height: 1;
+    }
+    
+    .desktop-icon img {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 4px;
+    }
+    
+    .desktop-icon .icon-label {
+        font-size: 11px;
+        font-weight: normal;
+        text-align: center;
+        word-wrap: break-word;
+        max-width: 100%;
+        color: #000000;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 1px 4px;
+        border-radius: 2px;
+        line-height: 1.2;
+        font-family: 'Monaco', 'Menlo', monospace;
+    }
+    
+    /* Mobile Windows - Full Screen but account for menu bar */
+    .window {
+        position: fixed !important;
+        top: 32px !important; /* Push down below menu bar (32px) */
+        left: 0 !important;
+        width: 100vw !important;
+        height: calc(100vh - 32px) !important;
+        height: calc(100dvh - 32px) !important; /* Dynamic viewport height minus menu bar */
+        max-width: none !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        z-index: 1000;
+        
+        /* Clean Mac window styling */
+        background: #FFFFFF;
+        border-top: 1px solid #999999;
+    }
+    
+    /* Mobile Window Navigation - Authentic Mac Style */
+    .mobile-window-nav {
+        position: fixed;
+        top: 32px; /* Below the main menu bar */
+        left: 0;
+        right: 0;
+        height: 32px; /* Smaller, more Mac-like */
+        background: #DDDDDD;
+        border-bottom: 1px solid #999999;
+        border-top: 1px solid #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+        z-index: 1001;
+        font-size: 12px;
+        color: #000000;
+        font-family: 'Monaco', 'Menlo', monospace;
+    }
+    
+    .mobile-nav-button {
+        background: #DDDDDD;
+        border: 1px outset #DDDDDD;
+        color: #000000;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: normal;
+        cursor: pointer;
+        min-width: 50px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Monaco', 'Menlo', monospace;
+    }
+    
+    .mobile-nav-button:active {
+        border: 1px inset #DDDDDD;
+        background: #CCCCCC;
+    }
+    
+    .mobile-app-title {
+        font-weight: bold;
+        font-size: 12px;
+        text-align: center;
+        flex: 1;
+        color: #000000;
+        font-family: 'Monaco', 'Menlo', monospace;
+    }
+    
+    .mobile-nav-controls {
+        display: flex;
+        gap: 4px;
+    }
+    
+    .window-content {
+        height: calc(100vh - 64px); /* Account for mobile nav (32px) + menu bar (32px) */
+        height: calc(100dvh - 64px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-top: 32px; /* Space for mobile navigation */
+        background: #FFFFFF;
+    }
+    
+    .window-title-bar {
+        height: var(--touch-target-min);
+        font-size: var(--title-font-size);
+        padding: 0 var(--mobile-padding);
+    }
+    
+    .window-controls {
+        gap: var(--mobile-padding);
+    }
+    
+    .window-control {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+        /* Larger touch targets */
+        min-width: var(--touch-target-min);
+        min-height: var(--touch-target-min);
+    }
+    
+    /* Mobile Navigation Dock */
+    .minimized-dock {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: var(--mac-dark-gray);
+        border-top: 1px solid var(--mac-black);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        /* Mobile dock styling */
+        padding: var(--mobile-padding);
+        gap: var(--mobile-padding);
+    }
+    
+    /* Mobile App Switcher */
+    .mobile-app-switcher {
+        position: fixed;
+        bottom: 60px;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.9);
+        padding: var(--mobile-padding);
+        z-index: 1500;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .mobile-app-switcher.visible {
+        transform: translateY(0);
+    }
+    
+    .mobile-app-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: var(--mobile-padding);
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .mobile-app-card {
+        background: var(--mac-light-gray);
+        border: 1px solid var(--mac-dark-gray);
+        padding: var(--mobile-padding);
+        text-align: center;
+        min-height: var(--touch-target-min);
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    
+    /* Mobile Menu Dropdown Adjustments */
+    .dropdown-menu {
+        position: fixed !important;
+        top: var(--touch-target-min) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        max-height: 50vh;
+        background: var(--mac-light-gray);
+        border: 1px solid var(--mac-dark-gray);
+        z-index: 2001;
+    }
+    
+    .dropdown-content {
+        padding: var(--mobile-padding);
+    }
+    
+    .menu-option {
+        padding: var(--mobile-padding) 16px;
+        min-height: var(--touch-target-min);
+        font-size: var(--menu-font-size);
+        display: flex;
+        align-items: center;
+    }
+    
+    /* Hide drag handles and resize elements on mobile */
+    .window-resize-handle,
+    .window-resize-corner {
+        display: none !important;
+    }
+    
+    /* Mobile toolbar adjustments */
+    .toolbar {
+        padding: var(--mobile-padding);
+        flex-wrap: wrap;
+        gap: var(--mobile-padding);
+    }
+    
+    .toolbar-button {
+        min-height: var(--touch-target-min);
+        padding: var(--mobile-padding) 12px;
+        font-size: var(--menu-font-size);
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    /* Mobile startup screen */
+    .startup-screen {
+        padding: var(--mobile-padding);
+    }
+    
+    .startup-logo img {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    .startup-text {
+        font-size: var(--title-font-size);
+        margin: var(--mobile-padding) 0;
+    }
+}
+
+/* Tablet devices (landscape phones and portrait tablets) */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    
+    body {
+        font-size: 13px;
+    }
+    
+    .menu-bar {
+        height: 28px;
+    }
+    
+    .menu-item {
+        padding: 4px 10px;
+        font-size: 13px;
+    }
+    
+    .desktop-icon {
+        width: 85px;
+        height: 95px;
+    }
+    
+    .desktop-icon img {
+        width: 52px;
+        height: 52px;
+    }
+    
+    /* Tablet windows can be windowed but larger */
+    .window {
+        min-width: 300px !important;
+        min-height: 200px !important;
+    }
+    
+    .window-title-bar {
+        height: 28px;
+    }
+    
+    .window-control {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+}
+
+/* Large devices (desktops, 1025px and up) */
+@media screen and (min-width: 1025px) {
+    /* Desktop styles remain as is */
+    
+    /* Enhanced desktop-only features */
+    .desktop-icon:hover {
+        transform: scale(1.05);
+        transition: transform 0.1s ease;
+    }
+    
+    .window {
+        /* Desktop window shadows */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Hide mobile navigation on desktop */
+    .mobile-window-nav {
+        display: none !important;
+    }
+}
+
+/* Orientation-specific styles */
+@media screen and (orientation: landscape) and (max-width: 767px) {
+    /* Landscape phone optimizations */
+    .desktop-icons {
+        grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+        padding: 4px;
+    }
+    
+    .desktop-icon {
+        width: 60px;
+        height: 80px;
+    }
+    
+    .desktop-icon img {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .menu-bar {
+        height: 36px;
+    }
+}
+
+/* High DPI / Retina display optimizations */
+@media screen and (-webkit-min-device-pixel-ratio: 2) {
+    body {
+        image-rendering: auto; /* Better rendering on retina */
+    }
+    
+    .desktop-icon img,
+    .window-title-bar img {
+        image-rendering: auto;
+    }
+}
+
+/* Dark mode support (if user prefers dark) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --mac-gray: #2d2d2d;
+        --mac-dark-gray: #1a1a1a;
+        --mac-light-gray: #3d3d3d;
+        --mac-black: #ffffff;
+        --mac-white: #000000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

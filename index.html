@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>TwigOS v1.0 - Classic Mac OS 9 Style</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TwigOS">
+    <link rel="apple-touch-icon" href="photos/mouse_cursor.png">
+    
+    <!-- Android PWA Support -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#8B4513">
+    
+    <!-- Prevent zoom and selection on mobile -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Classic Mac favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐕</text></svg>">
+</head>
+
+<body>
+    <!-- Startup Screen -->
+    <div id="startup-screen" class="startup-screen">
+        <div class="startup-logo">
+            <img src="photos/mouse_cursor.png" alt="Mouse Cursor" style="width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.3));">
+        </div>
+        <div class="startup-text">Welcome to TwigOS</div>
+        <div class="startup-text">The Chihuahua-Powered Operating System</div>
+        <div class="startup-progress">
+            <div class="startup-progress-bar" id="startup-progress"></div>
+        </div>
+    </div>
+
+    <!-- Classic Mac Menu Bar -->
+    <div id="menu-bar" class="menu-bar">
+        <div class="menu-bar-content">
+            <!-- Apple Menu -->
+            <div class="menu-item" id="apple-menu">
+                <span class="menu-title">
+                    <img src="photos/mouse_cursor.png" alt="Mouse Cursor" style="width: 16px; height: 16px; object-fit: contain; vertical-align: middle;">
+                </span>
+                <div class="dropdown-menu" id="apple-dropdown">
+                    <div class="dropdown-content">
+                        <!-- Apple menu items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- File Menu -->
+            <div class="menu-item" id="file-menu">
+                <span>File</span>
+                <div class="dropdown-menu" id="file-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="new">New</div>
+                        <div class="menu-option" data-action="open">Open...</div>
+                        <div class="menu-option" data-action="save">Save</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="print">Print...</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="quit">Quit</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Edit Menu -->
+            <div class="menu-item" id="edit-menu">
+                <span>Edit</span>
+                <div class="dropdown-menu" id="edit-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="undo">Undo</div>
+                        <div class="menu-option" data-action="redo">Redo</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="cut">Cut</div>
+                        <div class="menu-option" data-action="copy">Copy</div>
+                        <div class="menu-option" data-action="paste">Paste</div>
+                        <div class="menu-option" data-action="select-all">Select All</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View Menu -->
+            <div class="menu-item" id="view-menu">
+                <span>View</span>
+                <div class="dropdown-menu" id="view-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="as-icons">as Icons</div>
+                        <div class="menu-option" data-action="as-list">as List</div>
+                        <div class="menu-option" data-action="as-small-icons">as Small Icons</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Special Menu -->
+            <div class="menu-item" id="special-menu">
+                <span>Special</span>
+                <div class="dropdown-menu" id="special-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="empty-trash">Empty Trash</div>
+                        <div class="menu-option" data-action="restart">Restart...</div>
+                        <div class="menu-option" data-action="shut-down">Shut Down...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Clock on right side -->
+            <div class="menu-bar-right">
+                <div id="menu-bar-clock" class="menu-bar-clock">12:00 PM</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Desktop Container -->
+    <div id="desktop" class="desktop">
+        
+        <!-- Desktop Wallpaper Layer -->
+        <div id="wallpaper" class="wallpaper"></div>
+        
+        <!-- Desktop Icons Container -->
+        <div id="desktop-icons" class="desktop-icons">
+            <!-- Icons will be dynamically added by JavaScript -->
+        </div>
+        
+        <!-- Windows Container -->
+        <div id="windows-container" class="windows-container">
+            <!-- Windows will be dynamically created here -->
+        </div>
+        
+        <!-- Task Dock (Classic Mac style) -->
+        <div id="task-dock" class="task-dock hidden">
+            <div id="task-list" class="task-list">
+                <!-- Running app buttons will appear here -->
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Minimized window dock (Mac OS 9 style) -->
+    <div id="minimized-dock" class="minimized-dock">
+        <!-- Minimized windows will appear here -->
+    </div>
+
+    <!-- Load our modules -->
+    <script type="module" src="constants.js"></script>
+    <script type="module" src="utils.js"></script>
+    <!-- Load our main JavaScript file -->
+    <script type="module" src="twigos.js"></script>
+    
+    <!-- TwigOS now initializes automatically from the twigos.js module -->
+    
+</body>
+</html>

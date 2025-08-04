@@ -1,0 +1,55 @@
+{
+  "name": "twigos-desktop",
+  "version": "1.0.0",
+  "description": "TwigOS - Classic Mac OS 9 Emulator Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-mac": "electron-builder --mac",
+    "build-win": "electron-builder --win",
+    "build-linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "electron",
+    "mac-os",
+    "emulator",
+    "desktop-app",
+    "twigos"
+  ],
+  "author": "TwigOS Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.twigos.desktop",
+    "productName": "TwigOS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "twigos.js",
+      "photos/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "photos/mouse_cursor.png",
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "photos/mouse_cursor.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "photos/mouse_cursor.png"
+    }
+  }
+} 

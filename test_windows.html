@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TwigOS Window Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="menu-bar">
+        <div class="menu-bar-content">
+            <div class="menu-item" id="apple-menu">
+                <span class="menu-title">🐕</span>
+                <div class="dropdown-menu" id="apple-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-app="about">About TwigOS</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="shut-down">Shut Down...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" id="file-menu">
+                <span>File</span>
+                <div class="dropdown-menu" id="file-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="new">New</div>
+                        <div class="menu-option" data-action="open">Open...</div>
+                        <div class="menu-option" data-action="save">Save</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="quit">Quit</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" id="edit-menu">
+                <span>Edit</span>
+                <div class="dropdown-menu" id="edit-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="undo">Undo</div>
+                        <div class="menu-option" data-action="redo">Redo</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="cut">Cut</div>
+                        <div class="menu-option" data-action="copy">Copy</div>
+                        <div class="menu-option" data-action="paste">Paste</div>
+                        <div class="menu-option" data-action="select-all">Select All</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" id="view-menu">
+                <span>View</span>
+                <div class="dropdown-menu" id="view-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="as-icons">as Icons</div>
+                        <div class="menu-option" data-action="as-list">as List</div>
+                        <div class="menu-option" data-action="as-small-icons">as Small Icons</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item" id="special-menu">
+                <span>Special</span>
+                <div class="dropdown-menu" id="special-dropdown">
+                    <div class="dropdown-content">
+                        <div class="menu-option" data-action="empty-trash">Empty Trash</div>
+                        <div class="menu-separator"></div>
+                        <div class="menu-option" data-action="restart">Restart...</div>
+                        <div class="menu-option" data-action="shut-down">Shut Down...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-bar-right">
+                <div class="menu-bar-clock" id="menu-bar-clock">08:07 AM</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="desktop" class="wallpaper">
+        <div id="desktop-icons">
+            <!-- Desktop icons will be created by JavaScript -->
+        </div>
+        <div id="windows-container">
+            <!-- Windows will be created here -->
+        </div>
+    </div>
+
+    <script src="twigos.js"></script>
+    <script>
+        // Initialize TwigOS
+        window.TwigOS = new TwigOperatingSystem();
+        
+        // Test window opening
+        setTimeout(() => {
+            console.log('🐕 Testing window opening...');
+            window.TwigOS.launchApplication('about');
+        }, 1000);
+        
+        setTimeout(() => {
+            console.log('🐕 Testing second window...');
+            window.TwigOS.launchApplication('notes');
+        }, 2000);
+    </script>
+</body>
+</html> 
